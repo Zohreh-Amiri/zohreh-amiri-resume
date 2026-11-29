@@ -1,6 +1,6 @@
 # Zohreh Amiri Sardari — Academic, Research & Business Analytics Portfolio
 
-> **Live Portfolio:** [Deployment Pending — Vercel Production URL to be added upon deploy] <!-- LIVE_DEMO_URL -->
+> **Live Portfolio:** **[https://zohreh-amiri-resume.vercel.app](https://zohreh-amiri-resume.vercel.app)**
 
 Production-ready personal academic portfolio, curriculum vitae, research showcase, and integrated Content Management System (CMS) built with **Next.js 14 (App Router)**, **React 18**, **TypeScript**, and **Tailwind CSS**.
 
