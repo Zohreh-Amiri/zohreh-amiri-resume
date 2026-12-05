@@ -8,8 +8,10 @@ import {
   X,
   FileText,
   Lock,
-  Globe2,
   Search,
+  GraduationCap,
+  BarChart3,
+  Download,
 } from 'lucide-react';
 import { i18nContent, Locale } from '@/lib/i18n';
 import SearchPalette from '@/components/SearchPalette';
@@ -31,6 +33,7 @@ export default function Navbar() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  const isAnalyticsTrack = pathname?.startsWith('/analytics') ?? false;
   const t = i18nContent[currentLocale];
 
   const isCurrent = (path: string) => {
@@ -39,7 +42,7 @@ export default function Navbar() {
     return false;
   };
 
-  const navLinks = [
+  const academicNavLinks = [
     { name: t.nav.home, href: '/' },
     { name: t.nav.about, href: '/about' },
     { name: t.nav.academic, href: '/academic' },
@@ -54,27 +57,93 @@ export default function Navbar() {
     { name: t.nav.contact, href: '/contact' },
   ];
 
+  const analyticsNavLinks = [
+    { name: 'Overview', href: '/analytics#overview' },
+    { name: 'Core Skills', href: '/analytics#skills' },
+    { name: 'Experience', href: '/analytics#experience' },
+    { name: 'Projects', href: '/analytics#projects' },
+    { name: 'Certifications & Languages', href: '/analytics#certifications' },
+  ];
+
+  const activeLinks = isAnalyticsTrack ? analyticsNavLinks : academicNavLinks;
+  const activePdfUrl = isAnalyticsTrack
+    ? '/Zohreh_Amiri_Sardari_Industry_Resume.pdf'
+    : '/Zohreh_Amiri_Sardari_Academic_CV.pdf';
+
   return (
     <header
       dir={t.dir}
       className="sticky top-0 z-50 bg-[#0B132B]/95 backdrop-blur-md border-b border-[#1C2541] transition-all"
     >
+      {/* Prominent Portfolio Track Switcher Strip */}
+      <div className="bg-[#070C18]/90 border-b border-[#1C2541]/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center space-x-2">
+            <span className="hidden sm:inline text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              Portfolio Track:
+            </span>
+            <nav
+              aria-label="Portfolio track switcher"
+              className="inline-flex items-center p-0.5 rounded-lg bg-[#0F172A] border border-slate-700/80 shadow-inner"
+            >
+              <Link
+                href="/"
+                className={`inline-flex items-center space-x-1.5 px-3 py-1 rounded-md text-xs font-semibold transition-all ${
+                  !isAnalyticsTrack
+                    ? 'bg-cyan-700 text-white shadow-sm'
+                    : 'text-slate-300 hover:text-white hover:bg-[#1C2541]/70'
+                }`}
+              >
+                <GraduationCap className="w-3.5 h-3.5 shrink-0" />
+                <span>{t.tracks.academic}</span>
+              </Link>
+              <Link
+                href="/analytics"
+                className={`inline-flex items-center space-x-1.5 px-3 py-1 rounded-md text-xs font-semibold transition-all ${
+                  isAnalyticsTrack
+                    ? 'bg-cyan-700 text-white shadow-sm'
+                    : 'text-slate-300 hover:text-white hover:bg-[#1C2541]/70'
+                }`}
+              >
+                <BarChart3 className="w-3.5 h-3.5 shrink-0" />
+                <span>{t.tracks.industry}</span>
+              </Link>
+            </nav>
+          </div>
+
+          <div className="hidden md:flex items-center space-x-3 text-[11px] text-slate-400">
+            {isAnalyticsTrack ? (
+              <>
+                <span className="inline-flex items-center space-x-1.5 text-emerald-400 font-medium">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>Available for Remote &amp; EU Contract Roles</span>
+                </span>
+                <span className="text-slate-600">&bull;</span>
+                <span className="font-mono text-slate-300">Antalya, Türkiye (GMT+3)</span>
+              </>
+            ) : (
+              <span>Academic Research, Quantitative Methodology &amp; Teaching Portfolio</span>
+            )}
+          </div>
+        </div>
+      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo & Academic Title */}
-          <Link href="/" className="flex flex-col group">
-            <span className="font-serif text-xl sm:text-2xl font-bold tracking-wide text-slate-100 group-hover:text-cyan-400 transition-colors">
+        <div className="flex items-center justify-between h-16 sm:h-20">
+          {/* Logo & Track Title */}
+          <Link href={isAnalyticsTrack ? '/analytics' : '/'} className="flex flex-col group">
+            <span className="font-serif text-lg sm:text-2xl font-bold tracking-wide text-slate-100 group-hover:text-cyan-400 transition-colors">
               {t.name}
             </span>
-            <span className="text-xs font-sans uppercase tracking-widest text-cyan-400/90 font-medium">
-              {t.tagline}
+            <span className="text-[11px] sm:text-xs font-sans uppercase tracking-widest text-cyan-400/90 font-medium">
+              {isAnalyticsTrack ? 'Data Analyst & Business Analytics Consultant' : t.tagline}
             </span>
           </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden xl:flex items-center space-x-1">
-            {navLinks.map((link) => {
-              const active = isCurrent(link.href);
+            {activeLinks.map((link) => {
+              const active = !isAnalyticsTrack && isCurrent(link.href);
               return (
                 <Link
                   key={link.name}
@@ -90,64 +159,80 @@ export default function Navbar() {
               );
             })}
 
-            {/* Language Switcher */}
-            <div className="pl-3 flex items-center space-x-1 border-l border-slate-700 ml-2">
-              <button
-                onClick={() => setCurrentLocale('en')}
-                className={`px-1.5 py-0.5 text-[10px] font-mono rounded ${
-                  currentLocale === 'en'
-                    ? 'bg-cyan-700 text-white font-bold'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-                title="English"
-              >
-                EN
-              </button>
-              <button
-                onClick={() => setCurrentLocale('fa')}
-                className={`px-1.5 py-0.5 text-[10px] font-mono rounded ${
-                  currentLocale === 'fa'
-                    ? 'bg-cyan-700 text-white font-bold'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-                title="Persian (فارسی)"
-              >
-                FA
-              </button>
-              <button
-                onClick={() => setCurrentLocale('tr')}
-                className={`px-1.5 py-0.5 text-[10px] font-mono rounded ${
-                  currentLocale === 'tr'
-                    ? 'bg-cyan-700 text-white font-bold'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-                title="Turkish (Türkçe)"
-              >
-                TR
-              </button>
-            </div>
+            {/* Language Switcher (shown cleanly on Academic track) */}
+            {!isAnalyticsTrack && (
+              <div className="pl-3 flex items-center space-x-1 border-l border-slate-700 ml-2">
+                <button
+                  onClick={() => setCurrentLocale('en')}
+                  className={`px-1.5 py-0.5 text-[10px] font-mono rounded ${
+                    currentLocale === 'en'
+                      ? 'bg-cyan-700 text-white font-bold'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                  title="English"
+                >
+                  EN
+                </button>
+                <button
+                  onClick={() => setCurrentLocale('fa')}
+                  className={`px-1.5 py-0.5 text-[10px] font-mono rounded ${
+                    currentLocale === 'fa'
+                      ? 'bg-cyan-700 text-white font-bold'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                  title="Persian (فارسی)"
+                >
+                  FA
+                </button>
+                <button
+                  onClick={() => setCurrentLocale('tr')}
+                  className={`px-1.5 py-0.5 text-[10px] font-mono rounded ${
+                    currentLocale === 'tr'
+                      ? 'bg-cyan-700 text-white font-bold'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                  title="Turkish (Türkçe)"
+                >
+                  TR
+                </button>
+              </div>
+            )}
 
             {/* Quick Actions */}
             <div className="pl-2 flex items-center space-x-2">
-              <button
-                onClick={() => setSearchOpen(true)}
-                className="inline-flex items-center space-x-1.5 px-2.5 py-1.5 text-xs text-slate-300 hover:text-white bg-[#15203D] hover:bg-[#1C2541] border border-slate-700/60 rounded transition-all"
-                title="Search (Ctrl+K / ⌘K)"
-              >
-                <Search className="w-3.5 h-3.5 text-cyan-400" />
-                <span className="hidden 2xl:inline">Search</span>
-                <kbd className="hidden sm:inline-block px-1 text-[9px] font-mono text-slate-400 bg-slate-800 rounded">
-                  ⌘K
-                </kbd>
-              </button>
+              {!isAnalyticsTrack && (
+                <button
+                  onClick={() => setSearchOpen(true)}
+                  className="inline-flex items-center space-x-1.5 px-2.5 py-1.5 text-xs text-slate-300 hover:text-white bg-[#15203D] hover:bg-[#1C2541] border border-slate-700/60 rounded transition-all"
+                  title="Search (Ctrl+K / ⌘K)"
+                >
+                  <Search className="w-3.5 h-3.5 text-cyan-400" />
+                  <span className="hidden 2xl:inline">Search</span>
+                  <kbd className="hidden sm:inline-block px-1 text-[9px] font-mono text-slate-400 bg-slate-800 rounded">
+                    ⌘K
+                  </kbd>
+                </button>
+              )}
 
-              <Link
-                href="/cv"
-                className="inline-flex items-center space-x-1 px-2.5 py-1.5 text-xs font-medium text-white bg-cyan-700 hover:bg-cyan-600 rounded shadow-sm transition-all"
-              >
-                <FileText className="w-3.5 h-3.5" />
-                <span>CV</span>
-              </Link>
+              {isAnalyticsTrack ? (
+                <a
+                  href="/Zohreh_Amiri_Sardari_Industry_Resume.pdf"
+                  download
+                  className="inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-cyan-700 hover:bg-cyan-600 rounded shadow-sm transition-all"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Resume PDF</span>
+                </a>
+              ) : (
+                <Link
+                  href="/cv"
+                  className="inline-flex items-center space-x-1 px-2.5 py-1.5 text-xs font-medium text-white bg-cyan-700 hover:bg-cyan-600 rounded shadow-sm transition-all"
+                >
+                  <FileText className="w-3.5 h-3.5" />
+                  <span>CV</span>
+                </Link>
+              )}
+
               <Link
                 href="/admin"
                 title="CMS Admin Panel"
@@ -160,40 +245,43 @@ export default function Navbar() {
 
           {/* Mobile Menu Button */}
           <div className="flex xl:hidden items-center space-x-2">
-            <button
-              onClick={() => setSearchOpen(true)}
-              className="p-2 text-slate-400 hover:text-cyan-300 hover:bg-[#1C2541] rounded"
-              title="Search"
-            >
-              <Search className="w-4 h-4 text-cyan-400" />
-            </button>
-            {/* Language Switcher Mobile */}
-            <div className="flex items-center space-x-1 mr-1">
-              <button
-                onClick={() => setCurrentLocale('en')}
-                className={`px-1.5 py-0.5 text-[10px] font-mono rounded ${
-                  currentLocale === 'en' ? 'bg-cyan-700 text-white' : 'text-slate-400'
-                }`}
-              >
-                EN
-              </button>
-              <button
-                onClick={() => setCurrentLocale('fa')}
-                className={`px-1.5 py-0.5 text-[10px] font-mono rounded ${
-                  currentLocale === 'fa' ? 'bg-cyan-700 text-white' : 'text-slate-400'
-                }`}
-              >
-                FA
-              </button>
-              <button
-                onClick={() => setCurrentLocale('tr')}
-                className={`px-1.5 py-0.5 text-[10px] font-mono rounded ${
-                  currentLocale === 'tr' ? 'bg-cyan-700 text-white' : 'text-slate-400'
-                }`}
-              >
-                TR
-              </button>
-            </div>
+            {!isAnalyticsTrack && (
+              <>
+                <button
+                  onClick={() => setSearchOpen(true)}
+                  className="p-2 text-slate-400 hover:text-cyan-300 hover:bg-[#1C2541] rounded"
+                  title="Search"
+                >
+                  <Search className="w-4 h-4 text-cyan-400" />
+                </button>
+                <div className="flex items-center space-x-1 mr-1">
+                  <button
+                    onClick={() => setCurrentLocale('en')}
+                    className={`px-1.5 py-0.5 text-[10px] font-mono rounded ${
+                      currentLocale === 'en' ? 'bg-cyan-700 text-white' : 'text-slate-400'
+                    }`}
+                  >
+                    EN
+                  </button>
+                  <button
+                    onClick={() => setCurrentLocale('fa')}
+                    className={`px-1.5 py-0.5 text-[10px] font-mono rounded ${
+                      currentLocale === 'fa' ? 'bg-cyan-700 text-white' : 'text-slate-400'
+                    }`}
+                  >
+                    FA
+                  </button>
+                  <button
+                    onClick={() => setCurrentLocale('tr')}
+                    className={`px-1.5 py-0.5 text-[10px] font-mono rounded ${
+                      currentLocale === 'tr' ? 'bg-cyan-700 text-white' : 'text-slate-400'
+                    }`}
+                  >
+                    TR
+                  </button>
+                </div>
+              </>
+            )}
 
             <Link
               href="/admin"
@@ -216,8 +304,8 @@ export default function Navbar() {
       {/* Mobile Navigation Dropdown */}
       {isOpen && (
         <div className="xl:hidden bg-[#0B132B] border-b border-[#1C2541] px-4 pt-2 pb-6 space-y-1">
-          {navLinks.map((link) => {
-            const active = isCurrent(link.href);
+          {activeLinks.map((link) => {
+            const active = !isAnalyticsTrack && isCurrent(link.href);
             return (
               <Link
                 key={link.name}
@@ -234,13 +322,13 @@ export default function Navbar() {
             );
           })}
           <div className="pt-4 border-t border-slate-800 flex items-center justify-between">
-            <Link
-              href="/downloads/Zohreh_Amiri_Sardari_CV.pdf"
+            <a
+              href={activePdfUrl}
               download
               className="w-full text-center py-2 text-xs font-semibold text-white bg-cyan-700 hover:bg-cyan-600 rounded"
             >
-              {t.downloadCv}
-            </Link>
+              {isAnalyticsTrack ? 'Download Industry Resume (PDF)' : t.downloadCv}
+            </a>
           </div>
         </div>
       )}

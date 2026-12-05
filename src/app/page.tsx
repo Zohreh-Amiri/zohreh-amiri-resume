@@ -68,7 +68,7 @@ export default function HomePage() {
               {/* Action Buttons */}
               <div className="pt-4 flex flex-wrap items-center gap-4">
                 <a
-                  href={biography.cvDownloadUrl}
+                  href="/Zohreh_Amiri_Sardari_Academic_CV.pdf"
                   download
                   className="inline-flex items-center space-x-2 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white bg-cyan-700 hover:bg-cyan-600 rounded-lg shadow-lg hover:shadow-cyan-900/40 transition-all"
                 >
@@ -459,6 +459,47 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+
+          {/* Academic Service, Delegations & Sustainability Workshops */}
+          <div className="mt-8 p-8 rounded-2xl bg-[#0F172A] border border-[#1E293B] space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+              <div className="flex items-center space-x-3">
+                <Sparkles className="w-6 h-6 text-cyan-400" />
+                <h3 className="font-serif text-xl font-bold text-slate-100">
+                  Academic Service, Conferences &amp; Sustainability Workshops
+                </h3>
+              </div>
+              <span className="text-xs font-mono text-cyan-400">Recent Highlights (2026)</span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="p-5 rounded-xl bg-[#0B132B] border border-slate-800 hover:border-cyan-500/40 transition-colors space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <Badge variant="emerald">International Delegation</Badge>
+                  <span className="text-xs font-mono text-cyan-400">Nov 2026</span>
+                </div>
+                <h4 className="font-serif text-base font-bold text-slate-100">
+                  Delegate / Participant &mdash; UN Climate Change Conference (COP31)
+                </h4>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  Antalya, Türkiye &bull; Türkiye Scholarships (YTB) delegation.
+                </p>
+              </div>
+
+              <div className="p-5 rounded-xl bg-[#0B132B] border border-slate-800 hover:border-cyan-500/40 transition-colors space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <Badge variant="cyan">Sustainability Workshop</Badge>
+                  <span className="text-xs font-mono text-cyan-400">Oct 2026</span>
+                </div>
+                <h4 className="font-serif text-base font-bold text-slate-100">
+                  Climate Fresk (İklim Bulmacası) Workshop
+                </h4>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  Akdeniz University / ANISF &bull; Collaborative climate science and sustainability engagement.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -601,12 +642,12 @@ export default function HomePage() {
               <span>Initiate Inquiries</span>
             </Link>
             <a
-              href={biography.cvDownloadUrl}
+              href="/Zohreh_Amiri_Sardari_Academic_CV.pdf"
               download
               className="inline-flex items-center space-x-2 px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-slate-200 bg-[#15203D] hover:bg-[#1C2541] border border-slate-700 rounded-lg transition-all"
             >
               <Download className="w-4 h-4 text-cyan-400" />
-              <span>Curriculum Vitae (PDF)</span>
+              <span>Download Academic CV (PDF)</span>
             </a>
           </div>
         </div>

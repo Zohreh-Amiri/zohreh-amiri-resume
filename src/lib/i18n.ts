@@ -22,6 +22,10 @@ export interface Translations {
     cv: string;
     contact: string;
   };
+  tracks: {
+    academic: string;
+    industry: string;
+  };
   dir: 'ltr' | 'rtl';
 }
 
@@ -48,6 +52,10 @@ export const i18nContent: Record<Locale, Translations> = {
       cv: 'CV',
       contact: 'Contact',
     },
+    tracks: {
+      academic: 'Academic',
+      industry: 'Industry & Analytics',
+    },
     dir: 'ltr',
   },
   fa: {
@@ -72,6 +80,10 @@ export const i18nContent: Record<Locale, Translations> = {
       cv: 'رزومه',
       contact: 'ارتباط علمی',
     },
+    tracks: {
+      academic: 'بخش آکادمیک',
+      industry: 'صنعت و تحلیل داده',
+    },
     dir: 'rtl',
   },
   tr: {
@@ -95,6 +107,10 @@ export const i18nContent: Record<Locale, Translations> = {
       gallery: 'Medya',
       cv: 'Özgeçmiş',
       contact: 'İletişim',
+    },
+    tracks: {
+      academic: 'Akademik',
+      industry: 'Sektör ve Analitik',
     },
     dir: 'ltr',
   },
