@@ -76,8 +76,8 @@ export default function Navbar() {
       className="sticky top-0 z-50 bg-[#0B132B]/95 backdrop-blur-md border-b border-[#1C2541] transition-all"
     >
       {/* Prominent Portfolio Track Switcher Strip */}
-      <div className="bg-[#070C18]/90 border-b border-[#1C2541]/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div className="bg-[#070C18]/95 border-b border-[#1C2541]/90">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center space-x-2">
             <span className="hidden sm:inline text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               Portfolio Track:
@@ -128,36 +128,41 @@ export default function Navbar() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-3.5 sm:pt-5 sm:pb-4">
+        <div className="flex items-center justify-between gap-2 sm:gap-4 min-h-[3.25rem]">
           {/* Logo & Track Title */}
-          <Link href={isAnalyticsTrack ? '/analytics' : '/'} className="flex flex-col group">
-            <span className="font-serif text-lg sm:text-2xl font-bold tracking-wide text-slate-100 group-hover:text-cyan-400 transition-colors">
+          <Link
+            href={isAnalyticsTrack ? '/analytics' : '/'}
+            className="flex flex-col gap-0.5 min-w-0 xl:shrink-0 group"
+          >
+            <span className="font-serif text-[15px] sm:text-xl 2xl:text-2xl font-bold tracking-wide leading-tight text-slate-100 group-hover:text-cyan-400 transition-colors truncate sm:overflow-visible">
               {t.name}
             </span>
-            <span className="text-[11px] sm:text-xs font-sans uppercase tracking-widest text-cyan-400/90 font-medium">
+            <span className="text-[9px] sm:text-[11px] 2xl:text-xs font-sans uppercase tracking-wider sm:tracking-widest leading-tight text-cyan-400/90 font-medium truncate sm:overflow-visible">
               {isAnalyticsTrack ? 'Data Analyst & Business Analytics Consultant' : t.tagline}
             </span>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden xl:flex items-center space-x-1">
-            {activeLinks.map((link) => {
-              const active = !isAnalyticsTrack && isCurrent(link.href);
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={`px-2.5 py-1.5 text-xs font-medium rounded transition-colors ${
-                    active
-                      ? 'text-cyan-300 bg-[#1C2541] font-semibold'
-                      : 'text-slate-300 hover:text-white hover:bg-[#1C2541]/50'
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              );
-            })}
+          <nav className="hidden xl:flex items-center space-x-0.5 2xl:space-x-1">
+            {activeLinks
+              .filter((link) => isAnalyticsTrack || link.href !== '/cv')
+              .map((link) => {
+                const active = !isAnalyticsTrack && isCurrent(link.href);
+                return (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    className={`px-1.5 2xl:px-2.5 py-1.5 text-[11px] 2xl:text-xs font-medium whitespace-nowrap rounded transition-colors ${
+                      active
+                        ? 'text-cyan-300 bg-[#1C2541] font-semibold'
+                        : 'text-slate-300 hover:text-white hover:bg-[#1C2541]/50'
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                );
+              })}
 
             {/* Language Switcher (shown cleanly on Academic track) */}
             {!isAnalyticsTrack && (
@@ -244,7 +249,7 @@ export default function Navbar() {
           </nav>
 
           {/* Mobile Menu Button */}
-          <div className="flex xl:hidden items-center space-x-2">
+          <div className="flex xl:hidden items-center space-x-1 sm:space-x-2 shrink-0">
             {!isAnalyticsTrack && (
               <>
                 <button
@@ -254,7 +259,7 @@ export default function Navbar() {
                 >
                   <Search className="w-4 h-4 text-cyan-400" />
                 </button>
-                <div className="flex items-center space-x-1 mr-1">
+                <div className="hidden sm:flex items-center space-x-1 mr-1">
                   <button
                     onClick={() => setCurrentLocale('en')}
                     className={`px-1.5 py-0.5 text-[10px] font-mono rounded ${
@@ -285,7 +290,7 @@ export default function Navbar() {
 
             <Link
               href="/admin"
-              className="p-2 text-slate-400 hover:text-white"
+              className="hidden sm:inline-flex p-2 text-slate-400 hover:text-white"
               title="CMS Login"
             >
               <Lock className="w-5 h-5" />
@@ -321,14 +326,40 @@ export default function Navbar() {
               </Link>
             );
           })}
-          <div className="pt-4 border-t border-slate-800 flex items-center justify-between">
+          <div className="pt-4 border-t border-slate-800 space-y-3">
+            {!isAnalyticsTrack && (
+              <div className="flex items-center justify-between px-1 sm:hidden">
+                <span className="text-xs text-slate-400">Language:</span>
+                <div className="flex items-center space-x-1">
+                  {(['en', 'fa', 'tr'] as Locale[]).map((loc) => (
+                    <button
+                      key={loc}
+                      onClick={() => setCurrentLocale(loc)}
+                      className={`px-2 py-1 text-[11px] font-mono uppercase rounded ${
+                        currentLocale === loc ? 'bg-cyan-700 text-white' : 'text-slate-400 bg-[#15203D]'
+                      }`}
+                    >
+                      {loc}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
             <a
               href={activePdfUrl}
               download
-              className="w-full text-center py-2 text-xs font-semibold text-white bg-cyan-700 hover:bg-cyan-600 rounded"
+              className="block w-full text-center py-2.5 text-xs font-semibold text-white bg-cyan-700 hover:bg-cyan-600 rounded"
             >
               {isAnalyticsTrack ? 'Download Industry Resume (PDF)' : t.downloadCv}
             </a>
+            <Link
+              href="/admin"
+              onClick={() => setIsOpen(false)}
+              className="sm:hidden flex items-center justify-center space-x-2 w-full py-2 text-xs text-slate-300 bg-[#15203D] rounded border border-slate-700"
+            >
+              <Lock className="w-3.5 h-3.5" />
+              <span>CMS Admin Portal</span>
+            </Link>
           </div>
         </div>
       )}

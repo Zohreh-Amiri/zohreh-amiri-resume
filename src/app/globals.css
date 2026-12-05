@@ -7,6 +7,11 @@
   --foreground: #F8FAFC;
 }
 
+html {
+  scroll-padding-top: 9rem;
+  scroll-behavior: smooth;
+}
+
 body {
   background-color: #070C18;
   color: #F8FAFC;
